@@ -12,6 +12,13 @@ terraform {
   }
 
   # TODO (Part 2): the S3 backend goes here. Backend blocks cannot use variables.
+  backend "s3" {
+    bucket       = "clippy-tfstate-gabriel-686699774218"
+    key          = "clippy/staging/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 # Provided: your handle (your IAM user name, shortened). Everyone in this class shares one AWS account,
